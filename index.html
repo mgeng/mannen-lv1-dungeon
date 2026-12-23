@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<meta name="description" content="夜になるとLV1に戻る主人公が、配信中に消えた幼なじみを迎えに行く。ブラウザで遊べる、物語つきのダンジョンゲーム。無料。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="万年LV1のダンジョン配信者">
+<meta property="og:description" content="夜になるとLV1に戻る主人公が、配信中に消えた幼なじみを迎えに行く。ブラウザで遊べる、物語つきのダンジョンゲーム。無料。">
+<meta property="og:url" content="https://mgeng.github.io/mannen-lv1-dungeon/">
+<meta property="og:image" content="https://mgeng.github.io/mannen-lv1-dungeon/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="万年LV1のダンジョン配信者">
+<meta name="twitter:description" content="夜になるとLV1に戻る主人公が、配信中に消えた幼なじみを迎えに行く。ブラウザで遊べる、物語つきのダンジョンゲーム。無料。">
+<meta name="twitter:image" content="https://mgeng.github.io/mannen-lv1-dungeon/thumb.jpg">
+<title>万年LV1のダンジョン配信者</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffcf63;--ice:#63e4f6;--rose:#ff697d;--ink:#080911;--muted:#b2b2ca;--edge:#636377;--book:"Yu Mincho",YuMincho,"Hiragino Mincho ProN","MS PMincho",serif}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#030306;color:#f7f4f0;font:16px/1.5 "BIZ UDGothic","MS Gothic",monospace;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{width:min(94vw,940px);position:relative}
+button{font:inherit;cursor:pointer;border:1px solid #78778c;border-radius:0;background:#191a28;color:#fcfaff;padding:6px 12px;min-height:44px;letter-spacing:.04em;box-shadow:inset 0 0 0 2px #0a0a11;touch-action:manipulation}
+button:hover{border-color:white;filter:brightness(1.16)}
+button:active{transform:translateY(1px);filter:brightness(1.35)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px;z-index:12}
+button:disabled{cursor:default;filter:none;opacity:.65}
+.hot{color:#fff7dc;background:linear-gradient(#b5324c,#821832);border-color:#ff8f8b;box-shadow:inset 0 0 0 2px #560f24,inset 0 0 0 3px #c24752;text-shadow:1px 2px #511326;font-size:20px;font-weight:bold}
+.frame{border:1px solid #93909e;box-shadow:0 0 0 2px #0b0a11,0 0 0 3px #464459;background:#0b0b13}
+.gold{color:var(--gold)}.ice{color:var(--ice)}.rose{color:var(--rose)}
+small,.muted{color:var(--muted);font-size:14px}
+.row,header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:54px}header button,footer button{background:#0a0a12;border-color:#4a495a;min-height:40px;font-size:14px}
+header .name{font:bold 17px var(--book);letter-spacing:.12em}
+#sound{min-width:80px}
+.label,.num,.live{font-family:Consolas,monospace;font-weight:bold;letter-spacing:.06em}
+.label{color:#d8c696;font-size:14px}
+.live{color:#fff;background:#c62949;padding:2px 7px;font-size:14px;white-space:nowrap}
+.cover,.page,.finish{position:relative;isolation:isolate;overflow:hidden;height:min(84vh,610px);min-height:545px;background:black}
+.cover:before,.page:before,.finish:before{content:"";position:absolute;inset:0;z-index:-3;background:var(--bg) center var(--y,50%)/cover no-repeat}
+.cover{--bg:url(iriguchi.webp);--y:49%}
+.cover:after,.finish:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#02020af5,transparent 80%),linear-gradient(0deg,#040308 0%,transparent 40%)}
+.cover .hero,.finish .hero{position:absolute;height:200%;top:3%;right:-7%;z-index:-2;filter:drop-shadow(0 2px 14px #150e1a)}
+.coverText{position:absolute;left:6%;top:9%;width:52%}
+.flag{font:bold 14px Consolas,monospace;letter-spacing:.19em;color:#f4c575;display:flex;gap:12px;align-items:center}
+.flag:before{content:"";width:34px;height:2px;background:#dc415d;box-shadow:0 4px #8b2343}
+h1{font:900 clamp(48px,6vw,73px)/1.15 var(--book);letter-spacing:-.08em;margin:22px 0;color:#fff6df;filter:drop-shadow(3px 4px 0 #09050c);text-shadow:0 0 8px #13030b;-webkit-text-stroke:1px}
+h1 strong{font:italic 900 1.26em/.9 Georgia,serif;color:var(--gold);letter-spacing:-.085em;margin:0 .06em 0 .04em}
+h1 em{font-style:normal;font-size:.58em}
+h1 span{display:block;position:relative;width:max-content;font-size:1.12em;letter-spacing:.03em}
+h1 span:before{content:"";position:absolute;inset:56% -12% 4% -10%;background:#a91837;transform:skew(-30deg) rotate(-4deg);z-index:-1;border-bottom:3px solid #f25c66}
+.tag{letter-spacing:.06em;font:bold 19px/1.7 var(--book);text-shadow:0 2px #000}
+.choices{display:grid;gap:10px;width:350px;position:absolute;bottom:7%;left:6%}
+.choices button{min-height:50px}
+.corner{position:absolute;width:14px;height:14px;border:solid #f8d68c;border-width:3px 0 0 3px;top:6px;left:6px}
+.corner.end{inset:auto 6px 6px auto;transform:rotate(180deg)}
+footer{min-height:46px;font-size:13px;color:#aca9bc}
+kbd{font:inherit;color:#e6dfce;border:1px solid #535262;padding:1px 5px}
+.page{display:flex;flex-direction:column;justify-content:end;align-items:center;--y:50%}
+.page .stand{position:absolute;top:3%;height:156%;z-index:-1;filter:drop-shadow(2px 5px 12px #050407)}
+.page .stand.lilith{height:112%}
+.page .stand.murasama{height:86%;top:-4%;transform:rotate(28deg)}
+.page.one:before{bottom:18%}
+.page.one .lines{min-height:25%}
+.page:before{bottom:33%;filter:brightness(var(--light,1))}
+.lines{width:100%;background:linear-gradient(transparent,#08070bf7 23%);padding:72px 6% 24px;min-height:42%;display:flex;flex-direction:column;justify-content:flex-end}
+.lines p{margin:4px 0;font:18px/1.65 "BIZ UDGothic",monospace;text-shadow:0 2px 4px black}
+.lines .label{margin-bottom:10px;color:var(--gold)}
+.nav{display:flex;gap:8px;margin:14px 0 5px}.nav button{flex:1}.nav .hot{flex:2}
+.finish{--bg:url(yubikiri.webp);--y:51%}
+.finish .hero{right:-4%;height:180%}
+.finish .coverText{top:12%}
+.finish h2{font:bold 40px var(--book);margin:15px 0}
+.result{width:min(360px,100%);line-height:2.15;font-size:18px}
+.result .row{border-bottom:1px solid #ffffff26}
+.play{display:grid;grid-template-columns:1fr 285px;grid-template-rows:min(51vh,380px) auto;gap:14px;grid-template-areas:"stage side" "control side";margin:6px 0}
+.stage{grid-area:stage;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:#040309}
+#dungeon,.shade,.linescan,.slash{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#dungeon{image-rendering:pixelated;z-index:-4}
+.shade{background:radial-gradient(ellipse at center,transparent 30%,#03020a55 75%,#020108bd),linear-gradient(0deg,#04020aa1,transparent 18%);z-index:-3}
+.linescan{background:repeating-linear-gradient(#04030912 0 1px,transparent 1px 3px);z-index:2}
+.monster{position:absolute;width:68%;height:59%;object-fit:contain;bottom:18%;filter:drop-shadow(0 7px 3px #000a);animation:breathe 3.1s infinite alternate ease-in-out;transform-origin:50% 100%}
+.boss .monster{height:69%;width:85%;filter:drop-shadow(0 0 9px #d13b56a8) drop-shadow(2px 6px 3px #000a)}
+@keyframes breathe{to{transform:scale(1.025,1.05) translateY(-2px)}}
+.observer{position:absolute;top:12px;left:12px;background:#060510d9;display:flex;align-items:center;gap:10px;padding-right:10px;font-size:14px}
+.place{position:absolute;top:12px;right:12px;font-size:14px;text-shadow:0 1px 3px black;background:#040209a8;padding:1px 6px}
+.foe{position:absolute;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:1px 2px 1px black}
+.foe>span{background:#060509d9;padding:2px 16px;letter-spacing:.09em}
+.meter{display:flex;gap:2px}
+.meter i{display:block;width:min(18px,calc(min(82vw,540px) / var(--hp) - 2px));height:7px;background:#fd617a;box-shadow:0 0 0 1px #150919}.meter i.off{background:#393246}.meter i:nth-child(5n){box-shadow:1px 0 #ffd28b}
+.side{grid-area:side;display:flex;flex-direction:column;gap:14px;min-height:0}
+.stats,.chat,.control{padding:15px}
+.stats{display:grid;gap:15px}
+.depth{font:bold 39px/1 Consolas,monospace;letter-spacing:-.04em}
+.progress{height:6px;background:#343244;margin-top:-6px}
+.progress div{height:100%;background:#ff667e}
+.goal{display:flex;align-items:center;gap:10px;line-height:1.55;border-block:1px solid #363241;padding:10px 0}
+.face{display:block;height:52px;aspect-ratio:1;overflow:hidden;background:#2d2235;border:1px solid #a59180;position:relative;flex:none}
+.face img{position:absolute;height:auto}
+.heart{font:24px/1.1 Arial,sans-serif;letter-spacing:2px;color:#ff5872}
+.heart span{color:#504351}
+.streak{display:flex;gap:5px}.streak i{width:7px;height:7px;background:#353342;transform:rotate(45deg)}.streak i.lit{background:#ffce59;box-shadow:0 0 6px #d98523}
+.slash.second{rotate:85deg;animation-delay:.1s;background:#77defa}.slash.third{rotate:165deg;animation-delay:.2s;background:#ffe371}
+.chat{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:space-between;overflow:hidden}
+.feed{font-size:15px;color:#d1ccdb;display:grid;gap:7px}
+.feed div:before{content:"› ";color:#a47aca}
+.say{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.5;border-top:1px solid #423a4c;padding-top:10px;min-height:84px}
+.say .face{height:48px}
+.control{grid-area:control;display:grid;gap:12px}
+.hint{text-align:center;font-weight:bold;letter-spacing:.03em}
+.track{height:39px;position:relative;margin:4px 6px;background:repeating-linear-gradient(120deg,#151521 0 5px,#212033 5px 8px);outline:1px solid #777288;box-shadow:0 0 0 4px black}
+.zone{position:absolute;height:100%;top:0;background:#46d1e6;border:2px solid #a9faff;box-shadow:inset 0 -6px #14395445;color:#07192a;display:grid;place-items:center;font:bold 18px Consolas,monospace}
+.z3{background:#ffc249;border-color:#fff0aa;color:#47190c}.z5{background:linear-gradient(90deg,#7af0f9,#ffaaf8,#fff38f,#ffae71);border-color:white}
+#needle{position:absolute;left:0;top:-5px;height:calc(100% + 10px);width:5px;background:white;transform:translateX(-50%);box-shadow:0 0 0 2px #11091b,0 0 6px #000}
+#needle:before,#needle:after{content:"";position:absolute;top:-2px;left:-6px;border:9px solid transparent;border-top-color:white;filter:drop-shadow(0 2px #100920)}
+#needle:after{top:auto;bottom:-2px;transform:rotate(180deg)}
+.legend{display:flex;justify-content:space-around;gap:4px;font-size:15px}
+.actions{display:flex;gap:10px}.actions button{height:66px}
+#cut{flex:1;font-size:26px;letter-spacing:.2em;position:relative;overflow:hidden}
+#food{min-width:130px;line-height:1.3;font-weight:bold}
+#food small{display:block;font-weight:normal;margin-top:3px}
+.feedback{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;font:bold 35px/1.5 var(--book);letter-spacing:.05em;text-shadow:0 2px 4px black,2px 1px black,-2px 0 black,0 -2px black}
+.feedback b{font: bold 17px/1.6 "BIZ UDGothic",monospace;color:white;background:#070310da;padding:2px 8px}
+.slash{animation:slash .33s both ease-out;background:#fffcda;clip-path:polygon(0 86%,100% 8%,40% 60%)}
+@keyframes slash{0%{transform:translate(70%,-45%)}50%{opacity:1}100%{transform:translate(-20%,20%);opacity:0}}
+.hit .monster{animation:recoil .34s forwards}.gone .monster{animation:fade .36s forwards}
+@keyframes recoil{50%{transform:translateY(-8%) scale(.95);filter:brightness(2)}}
+@keyframes fade{to{transform:scale(.6);opacity:0;filter:brightness(2)}}
+.modal{margin:auto;width:min(440px,96%);padding:22px}
+.modal p{font-size:16px}.modal button{width:100%;margin-top:10px}
+.pc{display:inline}.mobile{display:none}
+@media(max-width:800px){
+ main{width:min(94%,520px)}
+ .pc{display:none}.mobile{display:inline}
+ .cover,.finish,.page{height:min(79svh,700px);min-height:510px}
+ .cover .hero,.finish .hero{height:133%;right:-38%;top:1%}
+ .cover:after,.finish:after{background:linear-gradient(0deg,#040308 5%,#040308e6 29%,transparent 69%),linear-gradient(90deg,#0807148c,transparent 85%)}
+ .coverText,.finish .coverText{inset:auto 0 24% 6%;width:94%}
+ h1{font-size:min(12vw,7svh,61px);margin:12px 0}
+ .flag{font-size:12px;letter-spacing:.1em}
+ .tag{font-size:16px;letter-spacing:0}
+ .choices{left:6%;width:88%;bottom:4%;gap:8px}
+ .choices button{min-height:46px}
+ .finish .coverText{bottom:25%}
+ .finish h2{font-size:28px}
+ .result{width:91%;font-size:16px;line-height:1.8;text-shadow:1px 1px 3px black}
+ .page:before{bottom:41%}.page.one:before{bottom:18%}.lines{padding:50px 5% 20px;min-height:48%;background:linear-gradient(transparent,#08070bfa 17%)}
+ .lines p{font-size:16px}
+ .page .stand{height:122%}.page .stand.lilith{height:87%}
+ .page .stand.murasama{height:62%;top:0}
+ header{height:47px}header .name{font-size:14px}header button{min-height:38px}
+ .play{display:flex;flex-direction:column;gap:10px}
+ .side{display:contents}
+ .stats{order:-1;display:flex;flex-wrap:wrap;gap:6px 10px;padding:7px 10px;align-items:center;justify-content:space-between}
+ .depth{font-size:27px}
+ .stats .row{gap:6px}
+ .goal{border:0;padding:0;font-size:13px;line-height:1.2}
+ .goal .face,.progress,.feed,.chat>.label{display:none}
+ .level{font-size:15px}
+ .heart{font-size:19px;letter-spacing:0}
+ .chain{width:100%;font-size:14px;border-top:1px solid #373444;padding-top:5px}
+ .stage{height:clamp(190px,36svh,345px)}
+ .observer,.place{font-size:12px;top:7px}
+ .place{right:7px}.observer{left:7px;gap:6px}
+ .foe{bottom:6px;font-size:15px}
+ .chat{flex:none;padding:6px 10px}
+ .say{border:0;padding:0;min-height:52px;font-size:14px;line-height:1.33}
+ .say .face{height:46px}
+ .control{padding:12px 10px;gap:11px}
+ .track{height:36px}
+ .legend{font-size:14px}
+ .actions button{height:64px}
+ #food{min-width:108px;padding:4px}
+ footer{min-height:34px}
+ .nav button{padding:6px}
+}
+@media(max-height:740px) and (max-width:800px){
+ .stage{height:clamp(155px,calc(100svh - 439px),251px)}
+ .control{gap:8px;padding:8px}.actions button{height:52px}
+ .track{height:30px}.say{min-height:44px}.say .face{height:40px}
+ .coverText{bottom:27%}.finish .coverText{bottom:27%}
+ .cover .hero,.finish .hero{right:-24%}
+}
+@media(max-width:375px){.goal{font-size:12px}.stats{gap:5px}.legend{font-size:13px}.depth{font-size:24px}}
+@media(min-width:801px){.coverText{top:7%}h1{font-size:min(6vw,9.3vh,70px);margin:16px 0}}
+@media(max-height:680px) and (max-width:800px){.lines p{line-height:1.5;margin:2px 0}.lines{padding:42px 4% 12px}.coverText,.finish .coverText{bottom:27%}.finish h2{margin:7px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.slash{display:none}.gone .monster{opacity:0}}
+.track.keen .z3{border-color:#fff8c6;box-shadow:inset 0 -6px #8043044d,0 0 10px #ffb300b0}
+.armored .z3{background:repeating-linear-gradient(115deg,#d39139 0 5px,#ffcc6d 5px 10px);border-color:#c2a583}
+.armored .z1{box-shadow:inset 0 -6px #14395445,0 0 9px #2ecfe2}
+.guard .foe span:before{content:"鎧";background:#9fe8fc;color:#122134;text-shadow:none;margin-right:6px;font-weight:bold;padding:1px 4px}
+.lucky .foe span:before{content:"★ ";color:#ffcf63}
+.track:before{position:absolute;inset:0;display:grid;place-items:center;color:#ddd9ed;font:bold 18px Consolas,monospace}
+.stop:before{content:"Ⅱ";background:linear-gradient(90deg,transparent 47%,#bba8ff30 47% 53%,transparent 53%)}
+.web:before{content:"≋";background:repeating-linear-gradient(45deg,#b298df40 0 2px,transparent 2px 8px)}
+.reel:before{content:"↶";color:#eba6ff;background:linear-gradient(90deg,transparent 34%,#d65eed38 34% 66%,transparent 66%)}
+.rush:before{content:"»";background:repeating-linear-gradient(110deg,#e562532e 0 5px,transparent 5px 10px)}
+.sway:before{content:"◀　▶"}
+.feedback b.gold{color:var(--gold);font-size:15px}
+@media(max-width:800px){.foe>span{padding:2px 6px;letter-spacing:.02em;font-size:14px}.guard .foe span:before{margin-right:4px}.level{white-space:nowrap}}
+@media(max-width:800px){.level small{font-size:12px}.level{flex-wrap:nowrap}.level b{font-size:14px}.stats .level{gap:4px}.hint{font-size:14px;letter-spacing:0}.zone{font-size:15px}#cut{letter-spacing:.04em;font-size:23px}}
+@media(max-width:389px){.stats .level small{font-size:11px}.stats .row{gap:3px}.stats{gap:5px;padding:7px}.level b{font-size:13px}.heart{font-size:17px}.hint{font-size:13px}.legend{font-size:12px}}
+/* 二人並ぶとき、魔物のとき */
+.page .stand.beast{height:52%;top:12%}
+.page .stand.two0{height:125%;top:5%;left:0}.page .stand.two1{height:125%;top:5%;right:0}
+@media(max-width:800px){.page .stand.beast{height:40%;top:12%;max-width:92%;object-fit:contain}.page .stand.two0,.page .stand.two1{height:92%;top:7%}.page .stand.two0{left:-8%}.page .stand.two1{right:-8%}}
+/* 歩く画面、地図、仲間、階の話 */
+.corner2{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.corner2 .place{position:static}
+#map{display:block;image-rendering:pixelated;background:#07070d}
+.mini{width:65px;height:55px;opacity:.88;outline:1px solid #5d6b78}
+.mapbox{display:flex;gap:18px;align-items:center;justify-content:center;min-height:104px}
+.mapbox #map{width:123px;height:104px;outline:1px solid #777288;box-shadow:0 0 0 4px black}
+.mapbox>div{display:grid;gap:5px;font-size:15px}
+#run{flex:1;font-size:26px;letter-spacing:.2em}
+.party{position:absolute;top:46px;left:12px;display:flex;gap:5px}
+.party .face{height:36px}.party .spent{opacity:.45}
+.arrive{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;font:bold 20px var(--book);letter-spacing:.1em;text-shadow:0 2px 4px #000,0 0 8px #000;animation:arrive 2.2s both}
+.arrive b{font:bold 54px/1.2 Consolas,monospace;color:var(--gold);letter-spacing:0}
+@keyframes arrive{0%{opacity:0}18%,65%{opacity:1}100%{opacity:0}}
+.veil{position:absolute;inset:0;background:#000;opacity:0;z-index:6;pointer-events:none}
+.leaving .veil{transition:opacity .75s;opacity:1}
+.entering .monster{animation:come .6s both ease-out}
+@keyframes come{0%{transform:scale(.35) translateY(-6%);filter:brightness(.05)}60%{filter:brightness(.4)}100%{transform:none}}
+.entering .foe{animation:arrive2 .6s both}@keyframes arrive2{0%,60%{opacity:0}100%{opacity:1}}
+.page #dungeon{z-index:-3;height:auto;bottom:33%}.page #dungeon.dark{filter:brightness(.6)}
+@media(min-width:801px){.page.tall:before{background-size:50% auto;-webkit-mask:linear-gradient(90deg,transparent 25%,#000 37%,#000 63%,transparent 75%);mask:linear-gradient(90deg,transparent 25%,#000 37%,#000 63%,transparent 75%)}}
+.chalk{position:absolute;left:0;right:0;top:46%;display:grid;justify-items:center;z-index:-1;font:bold 24px/1.45 var(--book);color:#f4f1e6;text-shadow:0 0 1px #fff,0 2px 5px #000,0 0 9px #000;text-align:center;transform:rotate(-1.5deg)}
+@media(max-width:800px){.corner2{top:7px;right:7px}.party{top:36px;left:7px}.party .face{height:30px}.mapbox{min-height:92px}.mapbox #map{width:109px;height:92px}.mapbox>div{font-size:14px}.page #dungeon{bottom:41%}.chalk{font-size:20px;top:39%}.arrive b{font-size:44px}#run{letter-spacing:.1em;font-size:23px}}
+@media(max-height:740px) and (max-width:800px){.mapbox{min-height:72px}.mapbox #map{width:85px;height:72px}.mini{width:52px;height:44px}.chalk{font-size:18px}}
+.page.tall .chalk{top:40.5%}@media(max-width:800px){.page.near:before{background-position:25% var(--y);background-size:140% auto}}@media(max-width:800px){.page.tall .chalk{top:31%}}
+@media(prefers-reduced-motion:reduce){.arrive{display:none}}
+</style></head>
+<body><main id="game"></main>
+<script src="maze.js"></script><script src="dungeon.js"></script><script src="fm.js"></script><script src="songs.js"></script><script src="songs2.js"></script><script src="songs3.js"></script><script src="music.js"></script><script src="sound.js"></script>
+<script src="kai.js"></script><script src="rules.js"></script><script src="main.js"></script>
+</body></html>
